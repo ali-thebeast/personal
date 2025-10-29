@@ -1,0 +1,709 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali - Developer & Entrepreneur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease-in-out 2.5s forwards;
+        }
+
+            #welcome-screen::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at 20% 30%, rgba(230,57,70,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(41,128,185,0.1) 0%, transparent 50%);
+            }
+
+        .welcome-content {
+            position: relative;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .logo-welcome {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 40px;
+            animation: logoEntrance 1.5s ease-out;
+            position: relative;
+        }
+
+        @keyframes logoEntrance {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 40px rgba(230,57,70,0.6));
+        }
+
+        .welcome-text {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e63946, #f1faee, #2a9d8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+            letter-spacing: 3px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* Main Content */
+        #main-content {
+            opacity: 0;
+            animation: fadeIn 1s ease-in 3.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(230,57,70,0.2);
+            z-index: 5000;
+            padding: 15px 50px;
+            border-bottom: 1px solid rgba(230,57,70,0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(135deg, #e63946, #2a9d8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-logo-img {
+            width: 45px;
+            height: 45px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #f1faee;
+                font-weight: 500;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+                position: relative;
+                padding: 5px 0;
+            }
+
+                .nav-links a::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 0;
+                    height: 2px;
+                    background: linear-gradient(90deg, #e63946, #2a9d8f);
+                    transition: width 0.3s ease;
+                }
+
+                .nav-links a:hover {
+                    color: #e63946;
+                }
+
+                    .nav-links a:hover::after {
+                        width: 100%;
+                    }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at 20% 30%, rgba(230,57,70,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(42,157,143,0.15) 0%, transparent 50%);
+            }
+
+        .grid-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(230,57,70,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(230,57,70,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 50px 20px;
+            max-width: 1000px;
+        }
+
+        .hero-logo-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 40px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(230,57,70,0.5));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #e63946, #f1faee, #2a9d8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: #a8dadc;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: #f1faee;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #e63946, #d62828);
+            color: white;
+            box-shadow: 0 10px 30px rgba(230,57,70,0.4);
+        }
+
+            .cta-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 15px 40px rgba(230,57,70,0.6);
+            }
+
+        .cta-secondary {
+            background: transparent;
+            color: #2a9d8f;
+            border: 2px solid #2a9d8f;
+        }
+
+            .cta-secondary:hover {
+                background: #2a9d8f;
+                color: white;
+                transform: translateY(-3px);
+            }
+
+        /* About Section */
+        .about-section {
+            padding: 120px 50px;
+            background: linear-gradient(to bottom, #0f3460, #1a1a2e);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #e63946, #2a9d8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(230,57,70,0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+            .about-card:hover {
+                transform: translateY(-10px);
+                border-color: #e63946;
+                box-shadow: 0 20px 40px rgba(230,57,70,0.3);
+            }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e63946;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            color: #a8dadc;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            padding: 120px 50px;
+            background: #1a1a2e;
+        }
+
+        .skills-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(42,157,143,0.2);
+            transition: all 0.3s ease;
+        }
+
+            .skill-card:hover {
+                background: rgba(42,157,143,0.1);
+                border-color: #2a9d8f;
+                transform: scale(1.05);
+            }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1faee;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 120px 50px;
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-text {
+            font-size: 1.3rem;
+            color: #a8dadc;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 15px 35px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid #2a9d8f;
+            border-radius: 50px;
+            color: #2a9d8f;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+            .contact-link:hover {
+                background: #2a9d8f;
+                color: white;
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(42,157,143,0.4);
+            }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(230,57,70,0.2);
+        }
+
+            footer p {
+                color: #a8dadc;
+                font-size: 0.95rem;
+            }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .welcome-text {
+                font-size: 2.5rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-section,
+            .skills-section,
+            .contact-section {
+                padding: 60px 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <div class="logo-welcome">
+                <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#e63946;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#2a9d8f;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Letter A -->
+                    <path d="M 60 150 L 100 50 L 140 150 M 75 120 L 125 120"
+                          stroke="url(#logoGrad)" stroke-width="12" fill="none"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Geometric accent -->
+                    <circle cx="100" cy="50" r="8" fill="url(#logoGrad)" />
+                    <polygon points="100,160 110,180 90,180" fill="url(#logoGrad)" />
+                </svg>
+            </div>
+            <div class="welcome-text">Welcome</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Navigation Bar -->
+        <nav>
+            <div class="nav-container">
+                <a href="#" class="nav-logo">
+                    <svg class="nav-logo-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e63946;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2a9d8f;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 150 L 100 50 L 140 150 M 75 120 L 125 120"
+                              stroke="url(#navGrad)" stroke-width="12" fill="none"
+                              stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="100" cy="50" r="8" fill="url(#navGrad)" />
+                        <polygon points="100,160 110,180 90,180" fill="url(#navGrad)" />
+                    </svg>
+                    Ali
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="grid-background"></div>
+            <div class="hero-content">
+                <div class="hero-logo-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e63946;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2a9d8f;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 60 150 L 100 50 L 140 150 M 75 120 L 125 120"
+                              stroke="url(#heroGrad)" stroke-width="15" fill="none"
+                              stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="100" cy="50" r="10" fill="url(#heroGrad)" />
+                        <polygon points="100,160 112,185 88,185" fill="url(#heroGrad)" />
+                    </svg>
+                </div>
+                <h1 class="hero-title">ALI</h1>
+                <p class="hero-subtitle">Developer | Entrepreneur | Innovator</p>
+                <p class="hero-description">
+                    Building the future one line of code at a time. Founder of 1.2.1, passionate about creating
+                    innovative solutions and helping startups find exceptional talent.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="cta-button cta-primary">Get In Touch</a>
+                    <a href="#projects" class="cta-button cta-secondary">View Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2 class="section-title">What I Do</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="card-icon">💻</div>
+                    <h3 class="card-title">Full-Stack Development</h3>
+                    <p class="card-text">Creating robust web applications with modern technologies, from elegant front-ends to powerful back-end systems.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🚀</div>
+                    <h3 class="card-title">Entrepreneurship</h3>
+                    <p class="card-text">Founded 1TIM to bridge the gap between talented developers and promising startups, fostering innovation and growth.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">Product Design</h3>
+                    <p class="card-text">Designing user-centered solutions that combine aesthetics with functionality for exceptional user experiences.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">⚛️</div>
+                    <div class="skill-name">React</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🟢</div>
+                    <div class="skill-name">Node.js</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <div class="skill-name">Python</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <div class="skill-name">UI/UX</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🤖</div>
+                    <div class="skill-name">AI/ML</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">☁️</div>
+                    <div class="skill-name">Cloud</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="contact-content">
+                <p class="contact-text">
+                    I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                    Whether you're a startup looking for talent or a developer seeking guidance, let's talk!
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:aliak.m97@gmail.com" class="contact-link">📧 Email Me</a>
+                    <a href="#" class="contact-link">💼 LinkedIn</a>
+                    <a href="#" class="contact-link">🐙 GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Ali. Crafted with passion and code.</p>
+        </footer>
+    </div>
+</body>
+</html>
